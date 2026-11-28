@@ -129,16 +129,18 @@ def as_dict(x, depth=0, maxdepth=30):
         raise exceptions.ConfigError()
 
     if isinstance(x, list):
-        y = dict(ChainMap(*[dict(xi) for xi in x if isinstance(xi, OrderedDict)]))
-        z = [xi for xi in x if not isinstance(xi, OrderedDict)]
-        if len(z):
-            if y:
-                x = [y]
+        merged_dict = dict(
+            ChainMap(*[dict(item) for item in x if isinstance(item, OrderedDict)])
+        )
+        remaining_items = [item for item in x if not isinstance(item, OrderedDict)]
+        if len(remaining_items):
+            if merged_dict:
+                x = [merged_dict]
             else:
                 x = []
-            x.extend(z)
+            x.extend(remaining_items)
         else:
-            x = y
+            x = merged_dict
     elif isinstance(x, OrderedDict):
         x = dict(x)
 
