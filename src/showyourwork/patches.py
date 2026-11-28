@@ -458,17 +458,20 @@ def patch_snakemake_wait_for_files():
         files = list(files)
 
         async def get_missing(list_parent=False):
+            def should_check_storage(f):
+                if not isinstance(f, _IOFile):
+                    return False
+
+                if f in consider_local or not f.is_storage:
+                    return False
+
+                return not wait_for_local or f.should_not_be_retrieved_from_storage
             async def eval_file(f):
                 if (
                     is_flagged(f, "pipe") or is_flagged(f, "service")
                 ) and ignore_pipe_or_service:
                     return None
-                if (
-                    isinstance(f, _IOFile)
-                    and f not in consider_local
-                    and f.is_storage
-                    and (not wait_for_local or f.should_not_be_retrieved_from_storage)
-                ):
+                if should_check_storage(f):
                     if not await f.exists_in_storage():
                         return f"{f.storage_object.print_query} (missing in storage)"
                 elif not os.path.exists(f):
