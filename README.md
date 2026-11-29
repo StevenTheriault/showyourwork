@@ -23,6 +23,31 @@
     </a>
 </p>
 
+## Building and Testing
+Steven Theriault - B00925182
+Here are extra instructions just in case
+
+For installation and development instructions, see the
+[Contributor Guide](docs/contributorguide.rst).
+
+To install the project from source, ensure Git and Python 3.11+
+are installed, then run:
+
+```bash
+git clone https://github.com/StevenTheriault/showyourwork.git
+cd showyourwork
+python -m pip install -e ".[tests]"
+```
+
+I used a virtual environment (venv) when running the code.
+
+To verify the installation and run the unit tests:
+
+```bash
+showyourwork --help
+python -m pytest tests/unit
+```
+
 Welcome to `showyourwork!`, a workflow management tool for open source scientific articles. If you want to make your research article **reproducible**, **extensible**, **transparent**, or **just downright awesome**, you’ve found the right tool. `showyourwork!` automates your entire workflow, packaging it into a self-contained recipe that anyone can follow and—at the click of a button—use to reproduce your results.
 
 Please check out the [documentation](https://showyourwork.readthedocs.io) for more information about this project. The [quickstart tutorial](https://showyourwork.readthedocs.io/en/latest/quickstart) should get you up and running fairly quickly with a simple workflow. Dig deeper by reading about the [command line interface](https://showyourwork.readthedocs.io/en/latest/cli), the [recommended project layout](https://showyourwork.readthedocs.io/en/latest/layout), the workflow [configuration file](https://showyourwork.readthedocs.io/en/latest/config), and details about the [integration with LaTeX](https://showyourwork.readthedocs.io/en/latest/latex). You can also check out a list of example projects that use `showyourwork!` [here](https://showyourwork.readthedocs.io/en/latest/projects).
